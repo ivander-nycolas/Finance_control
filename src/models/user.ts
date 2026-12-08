@@ -12,7 +12,7 @@ const userSchema = new mongoose.Schema(
     email: {
       type: String,
       required: [true, "Informe seu email."],
-      // cria um índice único para impedir contas com o mesmo email.
+      
       unique: true,
       lowercase: true,
       trim: true,
@@ -23,7 +23,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Informe uma senha."],
       minlength: [8, "A senha deve ter pelo menos 8 caracteres."],
-      // o hash só deve ser incluído quando a autenticação precisar compará-lo.
+      
       select: false,
     },
   },
@@ -32,7 +32,7 @@ const userSchema = new mongoose.Schema(
 
 export type UserDocument = InferSchemaType<typeof userSchema>;
 
-// reaproveita o model quando o Next.js recarrega os módulos em desenvolvimento.
+
 export const User: Model<UserDocument> =
   (mongoose.models.User as Model<UserDocument> | undefined) ??
   mongoose.model<UserDocument>("User", userSchema);
